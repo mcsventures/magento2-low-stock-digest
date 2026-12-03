@@ -25,16 +25,22 @@ This has been asked about since 2018 ([magento/magento2 issue #16868](https://gi
 The CSV columns are `sku, name, source_code, source_name, qty, notify_below, stock_status, product_status, product_id`. Text cells that start with `=`, `+`, `-` or `@` get a leading apostrophe, so a spreadsheet program does not run them as formulas.
 
 <!-- mcm-screenshots:start -->
+## Video guide
+
+[![Low Stock Digest for Magento 2 video guide](docs/guide-poster.jpg)](docs/guide.mp4)
+
+Click the image to watch the video guide (MP4).
+
 ## Screenshots
 
-![Low Stock Digest for Magento 2: Low stock digest page](docs/low-stock-digest-page.png)
-*Low stock digest page*
+![Low Stock Digest for Magento 2: Products below their notify level](docs/low-stock-digest-page.png)
+*Products below their notify level* Every product under its Notify for Quantity Below level, with the quantity left and stock status. Download the list as CSV or send the digest email right away.
 
 ![Low Stock Digest for Magento 2: Settings](docs/settings.png)
-*Settings*
+*Settings* Choose who gets the email, daily, weekly or monthly, the day and hour, and what goes in it, such as disabled products, out of stock items and a CSV file.
 
-![Low Stock Digest for Magento 2: Product notify quantity](docs/product-notify-quantity.png)
-*Product notify quantity*
+![Low Stock Digest for Magento 2: The level comes from your products](docs/product-notify-quantity.png)
+*The level comes from your products* The digest uses the Notify for Quantity Below value you already set in a product's Advanced Inventory, or the store default, so there is nothing new to fill in.
 
 ![Low Stock Digest for Magento 2, step by step](docs/flow.gif)
 
