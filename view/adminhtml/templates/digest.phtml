@@ -1,0 +1,110 @@
+<?php
+/** @var \Magento\Backend\Block\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+/** @var \Mconnect\LowStockDigest\ViewModel\Digest $viewModel */
+$viewModel = $block->getData('view_model');
+$total = $viewModel->getTotal();
+$rows = $viewModel->getRows();
+$page = $viewModel->getCurrentPage();
+$lastPage = $viewModel->getLastPage();
+$isMsi = $viewModel->isMsi();
+$lastSent = $viewModel->getLastSent();
+$colspan = $isMsi ? 7 : 6;
+?>
+<?php if (!$viewModel->isModuleEnabled()): ?>
+    <div class="message message-warning">
+        <div><?= $escaper->escapeHtml(__('The scheduled email is disabled. This page still shows the current list.')) ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getConfigUrl()) ?>"><?= $escaper->escapeHtml(__('Open the settings')) ?></a></div>
+    </div>
+<?php endif; ?>
+<?php if ($viewModel->isMsiFallback()): ?>
+    <div class="message message-notice">
+        <div><?= $escaper->escapeHtml(__('Stock Data is set to MSI, but the MSI tables were not found. Showing legacy stock items.')) ?></div>
+    </div>
+<?php endif; ?>
+<div class="admin__data-grid-header">
+    <p>
+        <strong><?= $escaper->escapeHtml(__('Stock data:')) ?></strong>
+        <?= $escaper->escapeHtml($isMsi ? __('MSI source items, one row per source') : __('Legacy stock items')) ?>
+        &nbsp;|&nbsp;
+        <strong><?= $escaper->escapeHtml(__('Default Notify for Quantity Below:')) ?></strong>
+        <?= $escaper->escapeHtml($viewModel->getDefaultNotifyQty()) ?>
+        &nbsp;|&nbsp;
+        <strong><?= $escaper->escapeHtml(__('Last scheduled email:')) ?></strong>
+        <?= $escaper->escapeHtml($lastSent !== '' ? $lastSent : __('not sent yet')) ?>
+        &nbsp;|&nbsp;
+        <?= $escaper->escapeHtml(__('%1 items below the notify quantity', $total)) ?>
+    </p>
+    <div class="mconnect-lowstock-actions">
+        <a class="action-default" href="<?= $escaper->escapeUrl($viewModel->getExportUrl()) ?>"><?= $escaper->escapeHtml(__('Download CSV')) ?></a>
+        <?php if ($viewModel->isModuleEnabled()): ?>
+            <form id="mconnect-lowstock-send" method="post" action="<?= $escaper->escapeUrl($viewModel->getSendUrl()) ?>" style="display:inline">
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+                <button type="submit" class="action-primary"><?= $escaper->escapeHtml(__('Send Digest Now')) ?></button>
+            </form>
+            <?= /* @noEscape */ $secureRenderer->renderEventListenerAsTag(
+                'onsubmit',
+                "return window.confirm('" . $escaper->escapeJs((string)__('Send the low stock digest email to the configured recipients now?')) . "')",
+                '#mconnect-lowstock-send'
+            ) ?>
+        <?php endif; ?>
+    </div>
+</div>
+<div class="admin__data-grid-wrap">
+    <table class="data-grid">
+        <thead>
+        <tr>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('SKU')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Product')) ?></th>
+            <?php if ($isMsi): ?>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Source')) ?></th>
+            <?php endif; ?>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Quantity')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Notify Below')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Stock Status')) ?></th>
+            <th class="data-grid-th"><?= $escaper->escapeHtml(__('Product Status')) ?></th>
+        </tr>
+        </thead>
+        <tbody>
+        <?php if (!$rows): ?>
+            <tr class="data-grid-tr-no-data">
+                <td class="empty-text" colspan="<?= (int)$colspan ?>"><?= $escaper->escapeHtml(__('No product is below its notify quantity.')) ?></td>
+            </tr>
+        <?php else: ?>
+            <?php foreach ($rows as $row): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml((string)$row['sku']) ?></td>
+                    <td><a href="<?= $escaper->escapeUrl($viewModel->getProductUrl((int)$row['product_id'])) ?>"><?= $escaper->escapeHtml((string)$row['name']) ?></a></td>
+                    <?php if ($isMsi): ?>
+                        <td><?= $escaper->escapeHtml((string)$row['source_name']) ?> (<?= $escaper->escapeHtml((string)$row['source_code']) ?>)</td>
+                    <?php endif; ?>
+                    <td><?= $escaper->escapeHtml($viewModel->formatQty((float)$row['qty'])) ?></td>
+                    <td><?= $escaper->escapeHtml($viewModel->formatQty((float)$row['notify_qty'])) ?></td>
+                    <td>
+                        <?php if ($row['is_in_stock']): ?>
+                            <span class="grid-severity-minor"><span><?= $escaper->escapeHtml(__('In Stock')) ?></span></span>
+                        <?php else: ?>
+                            <span class="grid-severity-critical"><span><?= $escaper->escapeHtml(__('Out of Stock')) ?></span></span>
+                        <?php endif; ?>
+                    </td>
+                    <td><?= $escaper->escapeHtml($row['is_enabled'] ? __('Enabled') : __('Disabled')) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+<?php if ($lastPage > 1): ?>
+    <div class="admin__data-grid-pager-wrap">
+        <?php if ($page > 1): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl(1)) ?>"><?= $escaper->escapeHtml(__('First')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($page - 1)) ?>"><?= $escaper->escapeHtml(__('Previous')) ?></a>
+        <?php endif; ?>
+        &nbsp;<?= $escaper->escapeHtml(__('Page %1 of %2', $page, $lastPage)) ?>&nbsp;
+        <?php if ($page < $lastPage): ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($page + 1)) ?>"><?= $escaper->escapeHtml(__('Next')) ?></a>
+            &nbsp;<a href="<?= $escaper->escapeUrl($viewModel->getPageUrl($lastPage)) ?>"><?= $escaper->escapeHtml(__('Last')) ?></a>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

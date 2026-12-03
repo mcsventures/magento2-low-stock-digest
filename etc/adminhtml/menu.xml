@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Mconnect_LowStockDigest::digest" title="Low Stock Digest" translate="title" module="Mconnect_LowStockDigest" sortOrder="35" parent="Magento_Reports::report_products" action="mconnect_lowstock/digest/index" resource="Mconnect_LowStockDigest::digest"/>
+    </menu>
+</config>

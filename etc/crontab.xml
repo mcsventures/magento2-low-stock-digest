@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="default">
+        <job name="mconnect_low_stock_digest_send" instance="Mconnect\LowStockDigest\Cron\SendDigest" method="execute">
+            <schedule>5 * * * *</schedule>
+        </job>
+    </group>
+</config>

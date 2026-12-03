@@ -1,0 +1,18 @@
+<!--@subject {{trans "Low stock: %total items below the notify quantity (%date)" total=$total date=$date}} @-->
+<!--@vars {
+"var total":"Number of Low Stock Items",
+"var date":"Date",
+"var rows_html|raw":"Low Stock Table",
+"var more_line":"Rows Note",
+"var source_label":"Stock Data"
+} @-->
+
+<p>{{trans "These products are below their Notify for Quantity Below threshold."}}</p>
+
+<p><strong>{{trans "Items:"}}</strong> {{var total|escape}} &nbsp; <strong>{{trans "Stock data:"}}</strong> {{var source_label|escape}}</p>
+
+{{var rows_html|raw}}
+
+<p>{{var more_line|escape}}</p>
+
+<p>{{trans "See the live list in the admin under Reports > Products > Low Stock Digest. Change the thresholds in Stores > Configuration > Catalog > Inventory > Product Stock Options, or per product in Advanced Inventory."}}</p>
