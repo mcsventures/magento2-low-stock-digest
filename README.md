@@ -167,6 +167,8 @@ Want the list sent to your supplier, split by source, or posted to Slack? Our [M
 - Pending Order Cancel: [GitHub](https://github.com/mcsventures/magento2-pending-order-cancel), [product page](https://www.mconnectmedia.com/magento-2-pending-order-cancel.html)
 - Email Log: [GitHub](https://github.com/mcsventures/magento2-email-log), [product page](https://www.mconnectmedia.com/magento-2-email-log.html)
 
+- Guest Cart Guard: [GitHub](https://github.com/mcsventures/magento2-guest-cart-guard) | [Product page](https://www.mconnectmedia.com/magento-2-guest-cart-guard.html)
+
 All our Magento 2 extensions: [https://www.mconnectmedia.com/magento-2-extensions.html](https://www.mconnectmedia.com/magento-2-extensions.html)
 
 ## License
