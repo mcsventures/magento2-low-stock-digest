@@ -52,7 +52,7 @@ Click the image to watch the video guide (MP4).
 - It lists physical quantities, like the core report. It does not look at MSI salable quantity or reservations.
 - Product name and status come from the default (All Store Views) values. A product disabled only on one store view still counts as enabled.
 - It never changes stock, thresholds or products, and it never emails customers. For back in stock emails to customers, use Magento's Product Alerts.
-- The cron job checks once an hour (at 5 minutes past). If cron does not run during the whole chosen day, that day's (or week's) email is skipped, not sent late.
+- The cron job checks once an hour (at 5 minutes past). If cron does not run during the whole chosen day, that day's (or week's) email is skipped, not sent late. A send that fails is not retried until the next period either, so look in `var/log/low_stock_digest.log` when an email you expected is missing.
 - Nothing is sent to any outside server. The email goes only to the addresses you set.
 
 ## Settings
@@ -137,7 +137,7 @@ mysql -e "SELECT job_code, status, scheduled_at, executed_at FROM cron_schedule 
 mysql -e "SELECT flag_code, flag_data FROM flag WHERE flag_code = 'mconnect_low_stock_digest_last'" your_database
 ```
 
-The `flag` row holds the last period the scheduled email went out for. Delete that row to let the cron job send again today.
+The `flag` row holds the last period the cron job has handled. It is saved before the email is sent, so it is also there when sending failed or when nothing was low. Delete that row to let the cron job send again today.
 
 ## Uninstall
 
