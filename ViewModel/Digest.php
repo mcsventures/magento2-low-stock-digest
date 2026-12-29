@@ -80,9 +80,7 @@ class Digest implements ArgumentInterface
 
     public function getLastSent(): string
     {
-        $value = (string)$this->flagManager->getFlagData(SendDigest::FLAG_CODE);
-        $parts = explode(':', $value, 2);
-        return isset($parts[1]) ? $parts[1] : '';
+        return (string)$this->flagManager->getFlagData(SendDigest::FLAG_CODE_SENT);
     }
 
     public function getTotal(): int

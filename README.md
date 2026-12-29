@@ -148,7 +148,7 @@ bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
-The module creates no tables. You can remove its leftover flag row with `DELETE FROM flag WHERE flag_code = 'mconnect_low_stock_digest_last';`.
+The module creates no tables. You can remove its leftover flag rows with `DELETE FROM flag WHERE flag_code IN ('mconnect_low_stock_digest_last', 'mconnect_low_stock_digest_sent');`.
 
 ## Need help with your store?
 

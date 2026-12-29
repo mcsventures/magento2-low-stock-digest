@@ -16,6 +16,7 @@ use Psr\Log\LoggerInterface;
 class SendDigest
 {
     public const FLAG_CODE = 'mconnect_low_stock_digest_last';
+    public const FLAG_CODE_SENT = 'mconnect_low_stock_digest_sent';
 
     /** @var Config */
     private $config;
@@ -62,7 +63,10 @@ class SendDigest
             }
             // Saved first, so a slow or failing mail server never causes a second email in the same period.
             $this->flagManager->saveFlag(self::FLAG_CODE, $periodKey);
-            $this->digestSender->send();
+            $result = $this->digestSender->send();
+            if ($result['status'] === DigestSender::STATUS_SENT) {
+                $this->flagManager->saveFlag(self::FLAG_CODE_SENT, $now->format('Y-m-d'));
+            }
         } catch (\Throwable $e) {
             $this->logger->error('Low stock digest cron failed: ' . $e->getMessage());
         }
