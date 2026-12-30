@@ -86,7 +86,7 @@ The email template is "Low Stock Digest". You can load it in Marketing > Email T
 | | |
 |---|---|
 | Magento | Open Source or Adobe Commerce 2.4.4 or later |
-| Tested on | 2.4.8 (no MSI) and 2.4.9 (with MSI) |
+| Tested on | 2.4.8 (no MSI) and 2.4.9 (with MSI). The changes in 1.0.1: 2.4.8 only |
 | PHP | 7.4 or later (any version your Magento release supports) |
 | Modules | `Magento_Catalog`, `Magento_CatalogInventory`, `Magento_Reports`, `Magento_Email`, `Magento_Cron`, `Magento_Eav`, `Magento_Backend`, `Magento_Config`, `Magento_Store`. MSI modules are used when present but not required |
 

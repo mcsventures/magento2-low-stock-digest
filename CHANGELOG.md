@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 - 2027-01-02
 - Fixed: "Last scheduled email" on the Low Stock Digest page showed today's date even when the email had failed or nothing was low and no email was sent. It now shows the date of the last email that was really sent. After the update it says "not sent yet" until the next one goes out.
 
 ## 1.0.0 - 2026-12-19

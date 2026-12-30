@@ -3,7 +3,7 @@
     "description": "Emails a daily, weekly or monthly list of Magento 2 products below their Notify for Quantity Below threshold, with a CSV attachment. Works with legacy stock and with MSI sources.",
     "type": "magento2-module",
     "license": "MIT",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "keywords": ["magento", "magento2", "inventory", "low-stock", "email", "msi"],
     "homepage": "https://www.mconnectmedia.com",
     "require": {
