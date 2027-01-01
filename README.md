@@ -94,8 +94,9 @@ Magento cron must run for the scheduled email. Magento must be able to send emai
 
 ## Install with Composer
 
+The module is on [Packagist](https://packagist.org/packages/mconnect/module-low-stock-digest), so Composer finds it without extra settings.
+
 ```bash
-composer config repositories.magento2-low-stock-digest vcs https://github.com/mcsventures/magento2-low-stock-digest
 composer require mconnect/module-low-stock-digest:^1.0
 bin/magento module:enable Mconnect_LowStockDigest
 bin/magento setup:upgrade
